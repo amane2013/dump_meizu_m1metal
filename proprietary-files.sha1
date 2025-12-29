@@ -1,0 +1,115 @@
+# All blobs are from "meizu_m1metal-user 5.1 LMY47I 1600770289 release-keys" and are pinned with sha1sum values
+
+# Audio
+vendor/etc/diracmobile.config|a6d837368a9cc9e6a0af7d6a0c10b293ea40e24a
+vendor/etc/dirac_types.xml|ddc9200e8752be5e5e68dfeaa069ae569f71391d
+
+# Audio-Hardware
+vendor/lib/hw/audio.a2dp.blueangel.so|66361a96eb1bae0b69a5a1cce1dc1c15335de930
+
+# Bluetooth
+vendor/lib/hw/bluetooth.blueangel.so|58b1dc1580c1082543e31533ecf5cf92b0c31e43
+
+# Bluetooth-AptX
+lib/libbt-aptX-ARM-4.2.2.so|82e30b5e8e01e548ec05bd7cd4e371f7affdfba1
+lib64/libbt-aptX-ARM-4.2.2.so|82e30b5e8e01e548ec05bd7cd4e371f7affdfba1
+
+# Camera
+
+# Charger
+bin/kpoc_charger|908cf7c88badd569db9c595206eb2007e57e34b6
+lib/libshowlogo.so|2d5382aaa2449d0bd7287278f78ff81f00274db6
+
+# DRM
+
+# DRM-Widevine
+vendor/lib/mediadrm/libdrmclearkeyplugin.so|22b4cbbba5982fa7e7c2f241927ff9de68df3a70
+vendor/lib/mediadrm/libmockdrmcryptoplugin.so|33f053c1fdad9a1c2f89ddc2a978eac6e106daed
+vendor/lib/mediadrm/libwvdrmengine.so|7602e48e0e6b0d464c4ef9c460416bd713ad7795
+vendor/lib64/mediadrm/libdrmclearkeyplugin.so|b30ef8582952405ade6b4b9c2d8b87682babd743
+vendor/lib64/mediadrm/libmockdrmcryptoplugin.so|2069a6e941a1ce239ed4831dbc7512ac85ce6451
+
+# Display-Hardware
+vendor/lib/hw/gralloc.mt6795.so|5b03aec9a1ca36b9fc4d20e1df57ecf046cb6e51
+vendor/lib64/hw/gralloc.mt6795.so|0d0eadcf03a93864b62a97073c281e679c6a42c5
+
+# Firmware
+etc/firmware/catcher_filter_1_ltg_n.bin|cdde83ceb62dd9676335147596406461f37a8e73
+etc/firmware/catcher_filter_1_lwg_n.bin|4a79908e9a36b14f921faa02b468d48d91869b41
+etc/firmware/dsp_1_ltg_n.bin|7cb7364fd332e23b013cfbd37480b62fd70ca507
+etc/firmware/dsp_1_lwg_n.bin|7cb7364fd332e23b013cfbd37480b62fd70ca507
+etc/firmware/md32_d.bin|433955d642e4a4e0aaff69f2800d4c6a9ec4644e
+etc/firmware/md32_p.bin|868008200ad98a5601e1b4f50923c9c0420ab238
+etc/firmware/modem_1_ltg_n.img|1698ab5cae6e1f6d3d421b9468bd4399623c474f
+etc/firmware/modem_1_lwg_n.img|8ba6c01a4678b6754165313bada990b751a8db88
+etc/firmware/mt6630_ant_m1.cfg|22f2f7348daa65bb11e1c534b08e73d0ef1328f9
+etc/firmware/mt6630_patch_e1_hdr.bin|902329c17df126ab12b2146f773cfe80baefd586
+etc/firmware/mt6630_patch_e2_hdr.bin|ea3de7322c105e391b272fbed1133e41853a29aa
+etc/firmware/mt6630_patch_e3_0_hdr.bin|70f3552d3caf3dfb44a013a12409f1ceaf81692b
+etc/firmware/mt6630_patch_e3_1_hdr.bin|ef9f84d5e6d3ed5aba9c228f9384626b6e31681c
+etc/firmware/S_ANDRO_SFL.ini|da7402d6b3c387eec3d4e761b8a9090e9031d3b3
+etc/firmware/WIFI_RAM_CODE_MT6630|054460e549d2c632ec4888c3891b9f1fa2cf0fc0
+etc/firmware/WMT.cfg|d4e0634b73ec6b95f0e109512b8b15ceb8f86ab3
+etc/firmware/WMT_SOC.cfg|9ee55ee0c5b3437d0470599db530a4f33d6995cb
+
+# GPS
+
+# GPS-Hardware
+
+# Graphics
+vendor/lib/egl/libEGL_mtk.so|fae73de7f87e28f58cc98cc0909800ddc9d678cc
+vendor/lib/egl/libGLESv1_CM_mtk.so|10ee311a0c61b3d5b5d43b039bd335c4daab64d3
+vendor/lib/egl/libGLESv2_mtk.so|0358a96a2f11de5dffc7571a58bf1a286ca0c1a1
+vendor/lib64/egl/libEGL_mtk.so|250273902ab1ee38b0962543d1ca2628cef8face
+vendor/lib64/egl/libGLESv1_CM_mtk.so|b74103858866d6e2b1f6b77d9d7170757c874689
+vendor/lib64/egl/libGLESv2_mtk.so|6deb8028366d797b1c047805a516a8f66ef88271
+
+# Listen
+
+# Media
+
+# Media-Hardware
+
+# Perf
+
+# Postprocessing
+
+# QMI
+
+# Radio
+
+# Sensors
+
+# Time
+
+# WiFi
+
+# Misc
+vendor/bin/pvrsrvctl|ceb32d32ecd15de7c7b2e90b2fcd63971cca35fd
+vendor/lib/drm/libdrmwvmplugin.so|b42569aacf68fa4da8d554290986c5a94545c823
+vendor/lib/libfpcalgorithm.so|78ded615ce1f4c5d9cca383e301aed49cd3365a5
+vendor/lib/libglslcompiler.so|8f0a5396970bd1cdfec103df4d0a3d9fc0459ce6
+vendor/lib/libIMGegl.so|dec06c840506f0f36aa4f60c33ac37d26818416f
+vendor/lib/liboclcompiler.so|8ad76cee7d18d170445005cbf472c0350c64dec0
+vendor/lib/libpvrANDROID_WSEGL.so|afcb62a5481abdebdf7efb3c131d14bae964485d
+vendor/lib/libPVROCL.so|772c5846cda644313b32ddb33523f36f8df41ecf
+vendor/lib/libPVRScopeServices.so|44461fbe8fa8b765549c77308bcc41db9fdf516e
+vendor/lib/libsrv_um.so|6ec2947725b2d93e4176ab4e8385d1d0ff9269b5
+vendor/lib/libtrustedfpc_jni.so|f68eec65d935f2fb1164efe3e84f618002d5040e
+vendor/lib/libufwriter.so|54d446c7361e8aeead537a7d2faccb4185f4cb9b
+vendor/lib/libusc.so|129662617a03790c14b986a78e9a061d7a07ed12
+vendor/lib/libwvdrm_L3.so|31ffb6b57613a6c8574392bb43be4816890acc89
+vendor/lib/libwvm.so|0564f1ab08400201ef68dbce841703da69779a4c
+vendor/lib/libWVStreamControlAPI_L3.so|58d8e111f73487463b8bced6ffce0ba8b6e36545
+vendor/lib64/libfpcalgorithm.so|1f500badc3cdbe54e206aae24ddd3cf53fe4e627
+vendor/lib64/libglslcompiler.so|4cc62a500ec5fd5f8fccc5bf94cb4a4525e0e520
+vendor/lib64/libIMGegl.so|7f0e7b1eee6753b3c36c92ac88682843b1f21e08
+vendor/lib64/liboclcompiler.so|0f8822d43d35ea041decdf811cc5e2bc09447979
+vendor/lib64/libpvrANDROID_WSEGL.so|be99144f90eb562bf66af811f919572173ef8a6a
+vendor/lib64/libPVROCL.so|93c409c347d2a4b3792150934efb1f25d43601fa
+vendor/lib64/libPVRScopeServices.so|01691c70731ee16d084878cb9a51532f32190f5d
+vendor/lib64/libsrv_init.so|73d46e747266121481e9719f71347cf962f850af
+vendor/lib64/libsrv_um.so|a668dee471a5002c8b6e5223ac447773eec3c4b0
+vendor/lib64/libtrustedfpc_jni.so|bde63d8a1a9f4df43af077754a637101c71f5fbe
+vendor/lib64/libufwriter.so|8b24ddf956fccff6bec5ce7cc99c16390566e96a
+vendor/lib64/libusc.so|3793a4070424d986cbfd1713cb579bfde10b5b41

@@ -1,0 +1,115 @@
+# All blobs from meizu_m1metal-user 5.1 LMY47I 1600770289 release-keys, unless pinned
+
+# Audio
+vendor/etc/diracmobile.config
+vendor/etc/dirac_types.xml
+
+# Audio-Hardware
+vendor/lib/hw/audio.a2dp.blueangel.so
+
+# Bluetooth
+vendor/lib/hw/bluetooth.blueangel.so
+
+# Bluetooth-AptX
+lib/libbt-aptX-ARM-4.2.2.so
+lib64/libbt-aptX-ARM-4.2.2.so
+
+# Camera
+
+# Charger
+bin/kpoc_charger
+lib/libshowlogo.so
+
+# DRM
+
+# DRM-Widevine
+vendor/lib/mediadrm/libdrmclearkeyplugin.so
+vendor/lib/mediadrm/libmockdrmcryptoplugin.so
+vendor/lib/mediadrm/libwvdrmengine.so
+vendor/lib64/mediadrm/libdrmclearkeyplugin.so
+vendor/lib64/mediadrm/libmockdrmcryptoplugin.so
+
+# Display-Hardware
+vendor/lib/hw/gralloc.mt6795.so
+vendor/lib64/hw/gralloc.mt6795.so
+
+# Firmware
+etc/firmware/catcher_filter_1_ltg_n.bin
+etc/firmware/catcher_filter_1_lwg_n.bin
+etc/firmware/dsp_1_ltg_n.bin
+etc/firmware/dsp_1_lwg_n.bin
+etc/firmware/md32_d.bin
+etc/firmware/md32_p.bin
+etc/firmware/modem_1_ltg_n.img
+etc/firmware/modem_1_lwg_n.img
+etc/firmware/mt6630_ant_m1.cfg
+etc/firmware/mt6630_patch_e1_hdr.bin
+etc/firmware/mt6630_patch_e2_hdr.bin
+etc/firmware/mt6630_patch_e3_0_hdr.bin
+etc/firmware/mt6630_patch_e3_1_hdr.bin
+etc/firmware/S_ANDRO_SFL.ini
+etc/firmware/WIFI_RAM_CODE_MT6630
+etc/firmware/WMT.cfg
+etc/firmware/WMT_SOC.cfg
+
+# GPS
+
+# GPS-Hardware
+
+# Graphics
+vendor/lib/egl/libEGL_mtk.so
+vendor/lib/egl/libGLESv1_CM_mtk.so
+vendor/lib/egl/libGLESv2_mtk.so
+vendor/lib64/egl/libEGL_mtk.so
+vendor/lib64/egl/libGLESv1_CM_mtk.so
+vendor/lib64/egl/libGLESv2_mtk.so
+
+# Listen
+
+# Media
+
+# Media-Hardware
+
+# Perf
+
+# Postprocessing
+
+# QMI
+
+# Radio
+
+# Sensors
+
+# Time
+
+# WiFi
+
+# Misc
+vendor/bin/pvrsrvctl
+vendor/lib/drm/libdrmwvmplugin.so
+vendor/lib/libfpcalgorithm.so
+vendor/lib/libglslcompiler.so
+vendor/lib/libIMGegl.so
+vendor/lib/liboclcompiler.so
+vendor/lib/libpvrANDROID_WSEGL.so
+vendor/lib/libPVROCL.so
+vendor/lib/libPVRScopeServices.so
+vendor/lib/libsrv_um.so
+vendor/lib/libtrustedfpc_jni.so
+vendor/lib/libufwriter.so
+vendor/lib/libusc.so
+vendor/lib/libwvdrm_L3.so
+vendor/lib/libwvm.so
+vendor/lib/libWVStreamControlAPI_L3.so
+vendor/lib64/libfpcalgorithm.so
+vendor/lib64/libglslcompiler.so
+vendor/lib64/libIMGegl.so
+vendor/lib64/liboclcompiler.so
+vendor/lib64/libpvrANDROID_WSEGL.so
+vendor/lib64/libPVROCL.so
+vendor/lib64/libPVRScopeServices.so
+vendor/lib64/libsrv_init.so
+vendor/lib64/libsrv_um.so
+vendor/lib64/libtrustedfpc_jni.so
+vendor/lib64/libufwriter.so
+vendor/lib64/libusc.so

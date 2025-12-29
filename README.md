@@ -1,0 +1,20 @@
+## meizu_m1metal-user 5.1 LMY47I 1600770289 release-keys
+- Manufacturer: meizu
+- Platform: mt6795
+- Codename: m1metal
+- Brand: Meizu
+- Flavor: full_meizu6795_lwt_cu-user
+- Release Version: 5.1
+- Kernel Version: 
+- Id: LMY47I
+- Incremental: 1600770289
+- Tags: release-keys
+- CPU Abilist: arm64-v8a,armeabi-v7a,armeabi
+- A/B Device: false
+- Treble Device: false
+- Locale: undefined
+- Screen Density: 480
+- Fingerprint: Meizu/meizu_m1metal/m1metal:5.1/LMY47I/1600770289:user/release-keys
+- OTA version: 
+- Branch: meizu_m1metal-user-5.1-LMY47I-1600770289-release-keys
+- Repo: meizu_m1metal_dump

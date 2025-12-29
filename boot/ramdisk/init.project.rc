@@ -1,0 +1,454 @@
+# MTK project .rc configure
+
+import init.mt6795.usb.rc
+
+on init
+    mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
+    mkdir /storage/usbotg 0700 root root 
+    chmod 0666 /dev/kmsg
+    chown system system /dev/kmsg
+
+on fs
+    write /proc/bootprof "start mobicore(on fs)"
+    mkdir /data/app/mcRegistry 0775 system system
+    mkdir /data/app/mcRegistry/TbStorage 0770 system system
+    chmod 0600 /dev/mobicore
+    chown system system /dev/mobicore
+    chmod 0666 /dev/mobicore-user
+    chown system system /dev/mobicore-user
+
+    #MobiCore Daemon Patchs
+    export MC_AUTH_TOKEN_PATH /efs
+    start mobicore
+    write /proc/bootprof "start mobicore end(on fs)"
+    
+# fg 2.0
+on charger
+    start fuelgauged
+    chmod 0666 /dev/kmsg
+    chown system system /dev/kmsg
+
+on post-fs-data
+
+    chmod 0775 /data/app/mcRegistry
+    chown system system /data/app/mcRegistry
+
+# Change permissions for accdet calibration
+    chown system system /sys/class/meizu/accdet_calibration/cmd
+    chown system system /sys/class/meizu/accdet_calibration/data
+    chown system system /sys/class/meizu/accdet_calibration/state
+
+#
+# Connectivity related device nodes & configuration (begin)
+#
+
+#/dev/ttyMT2 for Connectivity BT/FM/GPS usage
+    chmod 0660 /dev/ttyMT2
+    chown system system /dev/ttyMT2
+
+
+# STP, WMT, GPS, FM and BT Driver
+#   insmod /system/lib/modules/mtk_hif_sdio.ko
+#   insmod /system/lib/modules/mtk_stp_wmt.ko
+#   insmod /system/lib/modules/mtk_stp_uart.ko
+#   insmod /system/lib/modules/mtk_stp_gps.ko
+#   insmod /system/lib/modules/mtk_stp_bt.ko
+#   insmod /system/lib/modules/mtk_fm_drv.ko
+#   insmod /system/lib/modules/mtk_wmt_wifi.ko
+
+#SMB
+    chown system system /proc/smb/ScreenComm
+    chmod 0660 /proc/smb/ScreenComm
+    
+# Create char device file for WMT, GPS, BT, FM, WIFI
+#    mknod /dev/stpwmt c 190 0;
+#    mknod /dev/stpgps c 191 0;
+#    mknod /dev/stpbt  c 192 0;
+
+#    chmod 0660 /dev/stpwmt
+#    chown system system /dev/stpwmt
+    
+#    chmod 0660 /dev/wmtdetect
+#    chown system system /dev/wmtdetect
+ 		
+    mknod /dev/wmtWifi c 153 0
+    chmod 0660 /dev/wmtWifi
+    chown system system /dev/wmtWifi
+#Camera
+    chmod 0660 /dev/GAF001AF
+    chown system camera /dev/GAF001AF
+   
+    chmod 0660 /dev/DW9714AF
+    chown system camera /dev/DW9714AF
+    
+    chmod 0660 /dev/AD5820AF
+    chown system camera /dev/AD5820AF
+    
+    chmod 0660 /dev/BU64745GWZAF
+    chown system camera /dev/BU64745GWZAF
+    
+    chmod 0660 /dev/LC898212AF
+    chown system camera /dev/LC898212AF
+
+    chmod 0660 /dev/LC898122AF
+    chown system camera /dev/LC898122AF
+
+    chmod 0660 /dev/stmvl6180
+    chown system camera /dev/stmvl6180 
+
+# BT
+#    chmod 0660 /dev/stpbt
+#    chown bluetooth radio /dev/stpbt
+
+# GPS
+#    chown gps gps /dev/stpgps
+    chown gps gps /sys/class/gpsdrv/gps/pwrctl
+    chown gps gps /sys/class/gpsdrv/gps/suspend
+    chown gps gps /sys/class/gpsdrv/gps/state
+    chown gps gps /sys/class/gpsdrv/gps/pwrsave
+    chown gps gps /sys/class/gpsdrv/gps/status
+#    chmod 0660 /dev/stpgps
+
+# WiFi
+    mkdir /data/misc/wifi 0770 wifi wifi
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/misc/wpa_supplicant 0770 wifi wifi 
+    chown wifi wifi /data/misc/wifi
+
+# ANT
+	chmod 0660 /dev/stpant
+	chown ant radio /dev/stpant
+
+#Disable for one Single loader
+# Load WiFi Driver
+#   insmod /system/lib/modules/wlan_mt.ko
+
+# Char device for BT 3.0 HS
+    mknod /dev/ampc0 c 151 0
+    chown bluetooth bluetooth /dev/ampc0
+    chmod 0660 /dev/ampc0
+
+# FPC
+    chmod 0660 /dev/fpc1020
+    chown system system /dev/fpc1020
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_mode
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_count
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_settings_mux
+    chown system system /sys/class/meizu/mx_fpc/setup/adc_gain
+    chown system system /sys/class/meizu/mx_fpc/setup/adc_shift
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_col_groups
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_col_start
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_row_count
+    chown system system /sys/class/meizu/mx_fpc/setup/capture_row_start
+    chown system system /sys/class/meizu/mx_fpc/setup/pxl_ctrl
+    chown system system /sys/class/meizu/mx_fpc/diag/mode
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_mode
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_count
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_settings_mux
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/adc_gain
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/adc_shift
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_col_groups
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_col_start
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_row_count
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/capture_row_start
+    chmod 0660 /sys/class/meizu/mx_fpc/setup/pxl_ctrl
+    chmod 0660 /sys/class/meizu/mx_fpc/diag/mode
+
+#LED
+    chown system system /sys/class/leds/mx-led/brightness
+    chown system system /sys/class/leds/mx-led/blink
+    chmod 0660 /sys/class/leds/mx-led/brightness
+    chmod 0660 /sys/class/leds/mx-led/blink
+
+#FLYME:zhouyueguo@SHELL.FlymeBenchMarkMTK.Feature {@
+       chown system system /sys/power/power_mode
+       chmod 0660 /sys/power/power_mode
+#@}
+
+#
+# Connectivity related device nodes & configuration (end)
+#
+
+# Encrypt phone function
+    setprop vold.post_fs_data_done 1
+
+on init
+    # Refer to http://source.android.com/devices/tech/storage/index.html
+    # It said, "Starting in Android 4.4, multiple external storage devices are surfaced to developers through 
+    #           Context.getExternalFilesDirs(), Context.getExternalCacheDirs(), and Context.getObbDirs().
+    #           External storage devices surfaced through these APIs must be a semi-permanent part of the device (such as an SD card slot in a battery compartment).
+    #           Developers expect data stored in these locations to be available over long periods of time."
+    # Therefore, if the target doesn't support sd hot-plugging (Ex: the SD card slot in a battery compartment), we need to export SECONDARY_STORAGE in 'boot' section
+    # 
+    export SECONDARY_STORAGE /storage/sdcard1
+
+service fuse_usbotg /system/bin/sdcard -u 1023 -g 1023 -w 1023 -d /mnt/media_rw/usbotg /storage/usbotg
+    class late_start
+    disabled
+
+service fuelgauged /system/bin/fuelgauged
+    class main
+    user system
+    group system
+
+#
+# Connectivity related services (Begin)
+#
+
+service wmt_loader /system/bin/wmt_loader
+	class core
+	user root
+	group root
+	oneshot
+
+service 66xx_launcher /system/bin/6620_launcher -m 4 -p /system/etc/firmware/
+    user system
+    group system
+    class core
+
+on property:persist.mtk.combo.coredump=yes
+	service stp_dump /system/bin/stp_dump3
+		user root
+		group root
+		class core
+
+
+#
+# Connectivity related services (End)
+#
+
+#Start Daemon (Registry directories should already be present)
+service mobicore /system/bin/mcDriverDaemon -r /system/app/mcRegistry/020f0000000000000000000000000000.drbin -r /system/app/mcRegistry/05120000000000000000000000000000.drbin -r /system/app/mcRegistry/070b0000000000000000000000000000.drbin -r /system/app/mcRegistry/030b0000000000000000000000000000.drbin -r /system/app/mcRegistry/04020000000000000000000000000000.drbin
+    user system
+    group system
+    class core
+    oneshort
+
+#service for kph
+service kph /system/bin/kph_tool restore
+    class main
+    user root
+    group root
+    oneshot
+
+#FLYME:suojingchao@SDK.Flyme Theme.Feature {@
+    mkdir /data/font 0666 system system
+#@}
+
+#
+# ST Lsm6ds3
+#
+
+on post-fs-data
+	chown system system /dev/iio:device0
+	chown system system /dev/iio:device1
+	chown system system /dev/iio:device2
+	chown system system /dev/iio:device3
+	chown system system /dev/iio:device4
+	chown system system /dev/iio:device5
+	chown system system /dev/iio:device6
+	chown system system /sys/devices/iio:device0/buffer/enable
+	chown system system /sys/devices/iio:device0/buffer/length
+	chown system system /sys/devices/iio:device0/flush
+	chown system system /sys/devices/iio:device0/sampling_frequency
+	chown system system /sys/devices/iio:device0/scan_elements/in_timestamp_en
+	chown system system /sys/devices/iio:device0/scan_elements/in_accel_x_en
+	chown system system /sys/devices/iio:device0/scan_elements/in_accel_y_en
+	chown system system /sys/devices/iio:device0/scan_elements/in_accel_z_en
+	chown system system /sys/devices/iio:device0/in_accel_x_scale
+	chown system system /sys/devices/iio:device0/in_accel_y_scale
+	chown system system /sys/devices/iio:device0/in_accel_z_scale
+
+	chown system system /sys/devices/iio:device1/buffer/enable
+	chown system system /sys/devices/iio:device1/buffer/length
+	chown system system /sys/devices/iio:device1/flush
+	chown system system /sys/devices/iio:device1/sampling_frequency
+	chown system system /sys/devices/iio:device1/scan_elements/in_timestamp_en
+	chown system system /sys/devices/iio:device1/scan_elements/in_anglvel_x_en
+	chown system system /sys/devices/iio:device1/scan_elements/in_anglvel_y_en
+	chown system system /sys/devices/iio:device1/scan_elements/in_anglvel_z_en
+	chown system system /sys/devices/iio:device1/in_anglvel_x_scale
+	chown system system /sys/devices/iio:device1/in_anglvel_y_scale
+	chown system system /sys/devices/iio:device1/in_anglvel_z_scale
+	
+	chown system system /sys/devices/iio:device2/buffer/enable
+	chown system system /sys/devices/iio:device2/buffer/length
+	chown system system /sys/devices/iio:device2/scan_elements/in_sign_motion_en
+	chown system system /sys/devices/iio:device2/scan_elements/in_timestamp_en
+	
+	
+	chown system system /sys/devices/iio:device3/buffer/enable
+	chown system system /sys/devices/iio:device3/buffer/length
+	chown system system /sys/devices/iio:device3/scan_elements/in_step_counter_en
+	chown system system /sys/devices/iio:device3/scan_elements/in_timestamp_en
+	chown system system /sys/devices/iio:device3/max_delivery_rate
+	chown system system /sys/devices/iio:device3/reset_counter
+
+	chown system system /sys/devices/iio:device4/buffer/enable
+	chown system system /sys/devices/iio:device4/buffer/length
+	chown system system /sys/devices/iio:device4/scan_elements/in_step_detector_en
+	chown system system /sys/devices/iio:device4/scan_elements/in_timestamp_en
+
+	chown system system /sys/devices/iio:device5/buffer/enable
+	chown system system /sys/devices/iio:device5/buffer/length
+	chown system system /sys/devices/iio:device5/scan_elements/in_tilt_en
+	chown system system /sys/devices/iio:device5/scan_elements/in_timestamp_en
+
+	chown system system /sys/devices/iio:device6/buffer/enable
+	chown system system /sys/devices/iio:device6/buffer/length
+	chown system system /sys/bus/iio/devices/iio:device6/compass_self_test
+	chown system system /sys/bus/iio/devices/iio:device6/flush
+	chown system system /sys/bus/iio/devices/iio:device6/sampling_frequency
+	chown system system /sys/bus/iio/devices/iio:device6/scan_elements/in_timestamp_en	
+	chown system system /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_x_en
+	chown system system /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_y_en
+	chown system system /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_z_en
+	chown system system /sys/bus/iio/devices/iio:device6/in_magn_x_scale
+	chown system system /sys/bus/iio/devices/iio:device6/in_magn_y_scale
+	chown system system /sys/bus/iio/devices/iio:device6/in_magn_z_scale
+	
+	
+	chmod 0770 /dev/iio:device0
+	chmod 0770 /dev/iio:device1
+	chmod 0770 /dev/iio:device2
+	chmod 0770 /dev/iio:device3
+	chmod 0770 /dev/iio:device4
+	chmod 0770 /dev/iio:device5
+	chmod 0770 /dev/iio:device6
+
+	chmod 0666 /sys/devices/iio:device0/buffer/enable
+	chmod 0666 /sys/devices/iio:device0/buffer/length
+	chmod 0666 /sys/devices/iio:device0/flush
+	chmod 0666 /sys/devices/iio:device0/sampling_frequency
+	chmod 0666 /sys/devices/iio:device0/scan_elements/in_timestamp_en
+	chmod 0666 /sys/devices/iio:device0/scan_elements/in_accel_x_en
+	chmod 0666 /sys/devices/iio:device0/scan_elements/in_accel_y_en
+	chmod 0666 /sys/devices/iio:device0/scan_elements/in_accel_z_en
+	chmod 0666 /sys/devices/iio:device0/in_accel_x_scale
+	chmod 0666 /sys/devices/iio:device0/in_accel_y_scale
+	chmod 0666 /sys/devices/iio:device0/in_accel_z_scale
+
+	chmod 0666 /sys/devices/iio:device1/buffer/enable
+	chmod 0666 /sys/devices/iio:device1/buffer/length
+	chmod 0666 /sys/devices/iio:device1/flush
+	chmod 0666 /sys/devices/iio:device1/sampling_frequency
+	chmod 0666 /sys/devices/iio:device1/scan_elements/in_timestamp_en
+	chmod 0666 /sys/devices/iio:device1/scan_elements/in_anglvel_x_en
+	chmod 0666 /sys/devices/iio:device1/scan_elements/in_anglvel_y_en
+	chmod 0666 /sys/devices/iio:device1/scan_elements/in_anglvel_z_en
+	chmod 0666 /sys/devices/iio:device1/in_anglvel_x_scale
+	chmod 0666 /sys/devices/iio:device1/in_anglvel_y_scale
+	chmod 0666 /sys/devices/iio:device1/in_anglvel_z_scale
+	
+	chmod 0666 /sys/devices/iio:device2/buffer/enable
+	chmod 0666 /sys/devices/iio:device2/buffer/length
+	chmod 0666 /sys/devices/iio:device2/scan_elements/in_sign_motion_en
+	chmod 0666 /sys/devices/iio:device2/scan_elements/in_timestamp_en
+	
+	chmod 0666 /sys/devices/iio:device3/buffer/enable
+	chmod 0666 /sys/devices/iio:device3/buffer/length
+	chmod 0666 /sys/devices/iio:device3/scan_elements/in_step_counter_en
+	chmod 0666 /sys/devices/iio:device3/scan_elements/in_timestamp_en
+	chmod 0666 /sys/devices/iio:device3/max_delivery_rate
+	chmod 0666 /sys/devices/iio:device3/reset_counter
+
+	chmod 0666 /sys/devices/iio:device4/buffer/enable
+	chmod 0666 /sys/devices/iio:device4/buffer/length
+	chmod 0666 /sys/devices/iio:device4/scan_elements/in_step_detector_en
+	chmod 0666 /sys/devices/iio:device4/scan_elements/in_timestamp_en
+
+	chmod 0666 /sys/devices/iio:device5/buffer/enable
+	chmod 0666 /sys/devices/iio:device5/buffer/length
+	chmod 0666 /sys/devices/iio:device5/scan_elements/in_tilt_en
+	chmod 0666 /sys/devices/iio:device5/scan_elements/in_timestamp_en
+
+	chmod 0666 /sys/devices/iio:device6/buffer/enable
+	chmod 0666 /sys/devices/iio:device6/buffer/length
+	chmod 0666 /sys/bus/iio/devices/iio:device6/compass_self_test
+	chmod 0666 /sys/bus/iio/devices/iio:device6/flush
+	chmod 0666 /sys/bus/iio/devices/iio:device6/sampling_frequency
+	chmod 0666 /sys/bus/iio/devices/iio:device6/scan_elements/in_timestamp_en
+	chmod 0666 /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_x_en
+	chmod 0666 /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_y_en
+	chmod 0666 /sys/bus/iio/devices/iio:device6/scan_elements/in_magn_z_en
+	chmod 0666 /sys/bus/iio/devices/iio:device6/in_magn_x_scale
+	chmod 0666 /sys/bus/iio/devices/iio:device6/in_magn_y_scale
+	chmod 0666 /sys/bus/iio/devices/iio:device6/in_magn_z_scale
+	
+	
+	chown system system /sys/class/meizu/acc/acc_calibration
+	chown system system /sys/class/meizu/acc/acc_self_test
+	chown system system /sys/class/meizu/acc/acc_x_calibbias
+	chown system system /sys/class/meizu/acc/acc_y_calibbias
+	chown system system /sys/class/meizu/acc/acc_z_calibbias
+	chown system system /sys/class/meizu/acc/acc_x_offset
+	chown system system /sys/class/meizu/acc/acc_y_offset
+	chown system system /sys/class/meizu/acc/acc_z_offset
+	
+	chown system system /sys/class/meizu/gyr/gyr_self_test
+	
+
+	chmod 0666 /sys/class/meizu/acc/acc_calibration
+    chmod 0666 /sys/class/meizu/acc/acc_self_test
+    chmod 0666 /sys/class/meizu/acc/acc_x_calibbias
+    chmod 0666 /sys/class/meizu/acc/acc_y_calibbias
+    chmod 0666 /sys/class/meizu/acc/acc_z_calibbias
+    chmod 0666 /sys/class/meizu/acc/acc_x_offset
+    chmod 0666 /sys/class/meizu/acc/acc_y_offset
+    chmod 0666 /sys/class/meizu/acc/acc_z_offset
+     
+    chmod 0666 /sys/class/meizu/gyr/gyr_self_test
+
+
+
+#
+# Multi hal config
+#	
+	chown system system /system/etc/hals.conf
+	chmod 0664 /system/etc/hals.conf
+#	
+# alsps start
+# Permissions for ps wakeup_enable
+#
+    chmod 0660 /sys/class/meizu/ps/ps_wakeup_enable
+    chmod 0660 /sys/class/meizu/ps/ps_non_wakeup_enable
+    chown system system /sys/class/meizu/ps/ps_wakeup_enable
+    chown system system /sys/class/meizu/ps/ps_non_wakeup_enable
+
+    chmod 0660 /dev/isl29125
+    chown radio system /dev/isl29125
+
+    chmod 0660 /sys/class/meizu/als/als_enable
+    chmod 0660 /sys/class/meizu/als/als_batch
+    chmod 0660 /sys/class/meizu/als/tptype
+    chmod 0660 /sys/class/meizu/ps/ps_enable
+    chmod 0660 /sys/class/meizu/ps/ps_calibration
+    chmod 0440 /sys/class/meizu/ps/ps_calibbias
+    chmod 0660 /sys/class/meizu/ps/ps_offset
+    chmod 0440 /sys/class/meizu/ps/ps_irq_gpio
+    chmod 0660 /sys/devices/mx_tsp/hall_mode
+
+    chown system system /sys/class/meizu/als/als_enable
+    chown system system /sys/class/meizu/als/als_batch
+    chown system system /sys/class/meizu/als/tptype
+    chown system system /sys/devices/mx_tsp/appid
+    chown system system /sys/devices/mx_tsp/hall_mode
+    chown system system /sys/class/meizu/ps/ps_enable
+    chown system system /sys/class/meizu/ps/ps_batch
+    chown system system /sys/class/meizu/ps/ps_gesture
+    chown system system /sys/class/meizu/ps/mobile_leather
+    chown system system /sys/class/meizu/ps/ps_calibbias
+    chown system system /sys/class/meizu/ps/ps_offset
+    chown system system /sys/class/meizu/ps/ps_calibration
+    chown system system /sys/class/meizu/ps/ps_irq_gpio
+# alsps end
+
+# for gesture
+    chown system system /sys/class/meizu/mx-gs/gesture_control
+    chmod 0660 /sys/class/meizu/mx-gs/gesture_control
+    chown system system /sys/class/meizu/mx-gs/gesture_data
+    chmod 0660 /sys/class/meizu/mx-gs/gesture_data
+
+# for notification light
+    chown system system /sys/class/leds/mx-led/blink
+    chmod 0660 /sys/class/leds/mx-led/blink
